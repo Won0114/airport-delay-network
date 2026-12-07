@@ -127,7 +127,7 @@ al.~\cite{du2018} and the regime changes of Belkoura and Zanin~\cite{belkoura201
 for January 2023 through December 2025: 36 monthly files and 20{,}928{,}579 flight records. We
 start in 2023 to avoid pandemic-era schedules and to have two control years. All rows are kept,
 including cancelled and diverted flights. We check required columns, dates, duplicate flight
-keys, and status flags, and we do not clip or impute delays. Each scheduled departure is converted
+keys, and status flags, and we do not clip or impute delays, with one exception: for the next-leg delay curve in Figure~\ref{fig:physical}a, departure delays are capped at $-60$ and 600 minutes before averaging. Each scheduled departure is converted
 from the origin airport's local time to UTC with its IANA time zone. Twenty records cannot be placed in a
 single UTC hour (18 fall in an ambiguous daylight-saving hour, and 2 use the time code \texttt{2400}). They
 remain in the flight records but are not binned, and every hour they could belong to is flagged.
