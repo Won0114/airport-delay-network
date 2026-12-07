@@ -370,7 +370,8 @@ FAA cuts & 66/113 & 64.3 (4.4) & 0.38 & 77/113 & 75.3 (4.0) & 0.41 \\
 \centering
 \includegraphics[width=\linewidth]{fig_physical.pdf}
 \caption{Physical delay transmission. (a) Mean departure delay of an aircraft's next leg by the delay of its inbound
-leg, using all 15.4 million usable rotation links in 2023--2025 across the seven bins. (b) The eight largest smoothed
+leg, using all 15.4 million usable rotation links in 2023--2025 across the seven bins. Next-leg departure delays were
+clipped to $[-60, 600]$ minutes before averaging. (b) The eight largest smoothed
 ratios of rotation delay during the FAA cuts against the same dates in 2023--2024, with family-wise placebo max-$p$; dark bars
 pass at 0.05.}
 \label{fig:physical}
@@ -467,8 +468,8 @@ out-degree is only weakly related to usable hours in the FAA window ($\rho=0.19$
 \section{Discussion}
 
 \paragraph{Why the definitions may diverge during the FAA cuts.} The two parts of the analysis see LGA differently.
-Physically, its rotation delay rose 8.5-fold, the clearest event signal in the data (max-$p=0.018$), and its cascade multiplier
-tripled. Predictively, it had no significant Granger out-edge for mean delay but 9 for the cancellation rate, and the
+During the FAA cuts, LGA had the largest smoothed ratio of daily rotation delay to its matched historical baseline
+(8.5; max-$p=0.018$), and its cascade multiplier rose from 0.22 to 0.72. Predictively, it had no significant Granger out-edge for mean delay but 9 for the cancellation rate, and the
 correlation of Granger out-degree with traffic volume fell to 0.17, against 0.45 in March. We did
 not test a mechanism. One possibility is that a common shock during the FAA cuts reduced the additional predictive value of any
 one airport's delay history after conditioning on the network mean, while the rotation network still records the delay carried
