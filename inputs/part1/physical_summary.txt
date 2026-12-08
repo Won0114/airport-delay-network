@@ -1,0 +1,225 @@
+Physical networks | 36 months of links | periods: normal (906 d), weather (103 d), crowdstrike_it_outage (5 d), crowdstrike_it_outage_matched (10 d), newark_atc_outage (34 d), newark_atc_outage_matched (68 d), shutdown_flight_cuts (11 d), shutdown_flight_cuts_matched (22 d), shutdown_other_days (37 d), shutdown_other_days_matched (74 d)
+Scores computed on the full network of all BTS airports; ranks reported for the 61 candidates.
+Rotation weights are BTS late-aircraft delay minutes (airline-attributed), read as association.
+
+Next-leg delay by inbound delay (usable non-swap links):
+inbound_delay  n_links  mean_dep_delay  late_aircraft_share
+          <=0 10099797           0.919                0.008
+         0-15  2527243           8.687                0.109
+        15-30  1041408          20.520                0.342
+        30-60   869359          37.722                0.621
+       60-120   571984          70.335                0.736
+      120-240   253548         128.872                0.741
+         >240    46740         251.364                0.780
+
+=== normal: 906 days, 7,325 rotation edges, 7,442 route edges operated, 4,626 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.96, upstream_pagerank 0.94, route_out_degree 0.95, route_betweenness 0.80; log-log slope of rotation delay on volume = 1.09
+Stability, 100 week-block bootstraps over 148 weeks (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 0.67 / 9 / 0.97; upstream_pagerank 0.61 / 7 / 0.97
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    DFW         4227.4     3.0     1.0   1.0         1.0       7.0       1.0       1.0
+    DEN         3219.5     2.0     2.0   2.0         2.0      39.0       2.0       3.0
+    ATL         3142.1     1.0     3.0   4.0         4.0      50.0       2.0       4.0
+    ORD         3005.3     4.0     4.0   3.0         3.0      37.0       2.0       4.0
+    CLT         2678.5     5.0     5.0  10.0         5.0      12.0       5.0       5.0
+    MCO         2376.5    10.0    16.0  15.0         6.0       2.0       6.0       7.0
+    LAS         2278.5     8.0    10.0  14.0         7.0      22.0       6.0       7.0
+    BOS         1842.0    12.0    26.0  39.0         9.0      10.0       8.0       9.0
+    DCA         1820.1    13.0     7.0  12.0         8.0       9.0       8.0       9.0
+    PHX         1622.4     7.0     7.0  11.0        10.0      52.0      10.0      11.0
+Furthest above what volume predicts: FLL, MCO, PHL, PBI, SJU
+
+=== weather: 103 days, 7,008 rotation edges, 7,146 route edges operated, 4,695 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.89, upstream_pagerank 0.88, route_out_degree 0.95, route_betweenness 0.80; log-log slope of rotation delay on volume = 1.10
+Stability, 100 week-block bootstraps over 61 weeks (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 1.14 / 11 / 0.85; upstream_pagerank 1.17 / 10 / 0.87
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    DFW         9788.2     3.0     1.0   1.0         1.0       5.0       1.0       2.0
+    ORD         8152.5     4.0     4.0   3.0         2.0      19.0       2.0       3.0
+    ATL         7805.0     1.0     3.0   4.0         4.0      40.0       2.0       3.0
+    DEN         5807.2     2.0     2.0   2.0         3.0      43.0       4.0       5.0
+    CLT         5291.2     5.0     5.0   9.0         5.0      23.0       4.0       5.0
+    MCO         4556.6    10.0    16.0  15.0         6.0      13.0       6.0       6.0
+    DCA         3885.5    14.0     7.0  13.0         7.0       9.0       7.0       7.0
+    BOS         3430.0    12.0    26.0  30.0         9.0      29.0       8.0       9.0
+    LGA         3143.7    13.0    18.0  23.0         8.0      32.0       8.0      13.0
+    BWI         3072.9    24.0    21.0  27.0        11.0       2.0       9.0      13.0
+Furthest above what volume predicts: DAL, BWI, PHL, MDW, DFW
+
+=== crowdstrike_it_outage: 5 days, 5,674 rotation edges, 6,012 route edges operated, 4,965 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.90, upstream_pagerank 0.88, route_out_degree 0.95, route_betweenness 0.79; log-log slope of rotation delay on volume = 1.15
+Stability, 100 week-block bootstraps over 2 weeks [FEW WEEKS: indicative only] (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 1.41 / 12 / 0.91; upstream_pagerank 1.36 / 11 / 0.87
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    ATL        24057.6     4.0     3.0   4.0         1.0       1.0       1.0       1.0
+    CLT        16815.0     5.0     5.0  10.0         3.0       2.0       2.0       3.0
+    DFW        16266.6     1.0     1.0   1.0         2.0      24.0       2.0       3.0
+    DEN         9636.0     2.0     2.0   2.0         4.0      49.0       4.0       4.0
+    ORD         8497.8     3.0     4.0   3.0         5.0      46.0       5.0       7.0
+    EWR         6301.4    16.0    21.0  22.0         6.0       9.0       6.0      13.0
+    MSP         6122.4    19.0     6.0   5.0         7.0       8.0       7.0       8.0
+    LAS         5622.4     9.0    11.0  19.0         9.0      43.0       8.0       9.0
+    DTW         5512.2    15.0     9.0   8.0        11.0      14.0       8.0      10.0
+    DCA         5337.6    14.0     7.0  13.0         8.0      23.0       6.0      16.0
+Furthest above what volume predicts: ATL, CLT, JAX, RDU, PBI
+
+=== crowdstrike_it_outage_matched: 10 days, 6,164 rotation edges, 6,376 route edges operated, 5,269 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.90, upstream_pagerank 0.88, route_out_degree 0.94, route_betweenness 0.81; log-log slope of rotation delay on volume = 1.06
+Stability, 100 week-block bootstraps over 3 weeks [FEW WEEKS: indicative only] (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 2.24 / 20 / 0.81; upstream_pagerank 2.06 / 18 / 0.80
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    ATL         7430.0     1.0     4.0   4.0         1.0      14.0       1.0       2.0
+    DFW         5750.5     2.0     1.0   1.0         2.0      22.0       1.0       3.0
+    MCO         4575.1    10.0    20.0  19.0         6.0       3.0       3.0       7.0
+    DEN         4508.2     3.0     2.0   2.0         4.0      40.0       3.0       6.0
+    ORD         4475.6     4.0     3.0   3.0         3.0      39.0       1.0       9.0
+    CLT         4124.1     6.0     5.0  10.0         5.0      13.0       5.0       7.0
+    SEA         2836.6     7.0    13.0   7.0         7.0      33.0       4.0      20.0
+    DCA         2775.9    14.0     7.0  13.0         9.0      16.0       8.0      12.0
+    LAS         2721.6     8.0    10.0  14.0         8.0      35.0       7.0      19.0
+    BOS         2678.9    12.0    25.0  22.0        10.0      19.0       7.0      18.0
+Furthest above what volume predicts: TPA, FLL, MCO, CVG, MEM
+
+=== newark_atc_outage: 34 days, 5,748 rotation edges, 5,953 route edges operated, 4,761 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.93, upstream_pagerank 0.92, route_out_degree 0.95, route_betweenness 0.80; log-log slope of rotation delay on volume = 1.11
+Stability, 100 week-block bootstraps over 5 weeks [FEW WEEKS: indicative only] (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 1.70 / 19 / 0.76; upstream_pagerank 1.71 / 16 / 0.80
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    DFW         5962.6     4.0     1.0   1.0         1.0       7.0       1.0       2.0
+    ATL         5110.6     2.0     4.0   5.0         3.0      18.0       1.0       2.0
+    DEN         3464.9     3.0     2.0   2.0         2.0      45.0       3.0       5.0
+    CLT         3313.4     5.0     5.0   7.0         5.0      14.0       3.0       5.0
+    ORD         2769.1     1.0     3.0   3.0         4.0      58.0       4.0       7.0
+    MCO         2660.0    10.0    16.0  13.0         7.0      10.0       4.0       9.0
+    DCA         2595.2    13.0     6.0  14.0         6.0       6.0       4.0       8.0
+    BOS         2015.1    12.0    22.0  19.0        13.0      32.0       8.0      16.0
+    LGA         1914.9    14.0    25.0  26.0        10.0      22.0       7.0      24.0
+    PHX         1901.4     6.0     7.0  11.0         9.0      53.0       9.0      14.0
+Furthest above what volume predicts: DAL, CHS, HOU, PBI, PHL
+
+=== newark_atc_outage_matched: 68 days, 5,971 rotation edges, 6,120 route edges operated, 4,642 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.93, upstream_pagerank 0.91, route_out_degree 0.95, route_betweenness 0.80; log-log slope of rotation delay on volume = 1.09
+Stability, 100 week-block bootstraps over 12 weeks (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 2.13 / 17 / 0.83; upstream_pagerank 1.85 / 17 / 0.85
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    DFW         6577.0     3.0     1.0   1.0         1.0       4.0       1.0       1.0
+    ATL         4688.4     1.0     3.0   4.0         3.0      40.0       2.0       3.0
+    DEN         4035.8     2.0     2.0   2.0         2.0      37.0       2.0       5.0
+    CLT         3911.3     5.0     5.0  10.0         5.0       6.0       3.0       6.0
+    ORD         3907.4     4.0     4.0   3.0         4.0      32.0       2.0       6.0
+    MCO         2969.6    11.0    17.0  17.0         7.0       9.0       5.0       8.0
+    LAS         2934.5     7.0    10.0  14.0         6.0      19.0       4.0       8.0
+    IAH         2361.2    19.0    14.0  12.0         8.0       3.0       6.0      16.0
+    PHX         2045.1     8.0     8.0  11.0         9.0      48.0       8.0      11.0
+    DCA         1864.9    13.0     7.0  13.0        11.0      34.0       9.0      15.0
+Furthest above what volume predicts: HOU, DAL, IAH, DFW, FLL
+
+=== shutdown_flight_cuts: 11 days, 5,142 rotation edges, 5,430 route edges operated, 4,721 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.93, upstream_pagerank 0.94, route_out_degree 0.95, route_betweenness 0.78; log-log slope of rotation delay on volume = 1.09
+Stability, 100 week-block bootstraps over 3 weeks [FEW WEEKS: indicative only] (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 2.22 / 26 / 0.73; upstream_pagerank 2.23 / 19 / 0.82
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    LGA         4351.3    14.0    25.0  27.0         2.0       1.0       1.0       4.0
+    ORD         4216.6     1.0     3.0   3.0         1.0      38.0       2.0       3.0
+    ATL         3988.4     2.0     4.0   6.0         4.0      32.0       1.0       3.0
+    MCO         3026.4     9.0    16.0  14.0         5.0       4.0       3.0      11.0
+    DFW         2840.0     4.0     1.0   1.0         3.0      50.0       4.0       5.0
+    DCA         2470.9    12.0     7.0  13.0         7.0       7.0       4.0       9.0
+    BOS         2239.4    13.0    22.0  20.0        12.0      14.0       6.0      12.0
+    LAS         2121.7     8.0     9.0  15.0         9.0      36.0       7.0      14.0
+    PHX         2075.7     5.0     6.0  11.0         6.0      48.0       6.0      20.0
+    CLT         1973.1     7.0     5.0   5.0        10.0      45.0       6.0      16.0
+Furthest above what volume predicts: LGA, PBI, CMH, MCO, JFK
+
+=== shutdown_flight_cuts_matched: 22 days, 5,543 rotation edges, 5,753 route edges operated, 4,690 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.93, upstream_pagerank 0.89, route_out_degree 0.95, route_betweenness 0.82; log-log slope of rotation delay on volume = 1.00
+Stability, 100 week-block bootstraps over 4 weeks [FEW WEEKS: indicative only] (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 2.53 / 30 / 0.84; upstream_pagerank 2.40 / 26 / 0.84
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    DEN         2629.7     3.0     2.0   2.0         1.0       3.0       1.0       5.0
+    DFW         1810.0     2.0     1.0   1.0         2.0      14.0       1.0       3.0
+    ATL         1297.0     1.0     3.0   4.0         3.0      50.0       2.0       7.0
+    MCO         1268.0    10.0    15.0  14.0         6.0       5.0       1.0      11.0
+    CLT         1253.5     5.0     5.0   7.0         5.0      15.0       3.0       6.0
+    LAS         1201.8     7.0    10.0  16.0         7.0      12.0       3.0       8.0
+    ORD         1065.0     4.0     4.0   3.0         4.0      43.0       5.0      10.0
+    SFO          941.8    12.0    19.0  19.0         9.0       8.0       7.0      11.0
+    PHX          880.2     6.0     7.0  11.0        10.0      36.0       8.0      14.0
+    FLL          836.9    27.0    24.0  21.0        12.0       2.0       3.0      36.0
+Furthest above what volume predicts: ANC, FLL, DEN, DAL, MCO
+
+=== shutdown_other_days: 37 days, 5,582 rotation edges, 5,785 route edges operated, 4,799 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.95, upstream_pagerank 0.95, route_out_degree 0.96, route_betweenness 0.78; log-log slope of rotation delay on volume = 1.06
+Stability, 100 week-block bootstraps over 6 weeks [FEW WEEKS: indicative only] (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 1.55 / 12 / 0.88; upstream_pagerank 1.54 / 15 / 0.88
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    ORD         4018.5     1.0     3.0   3.0         1.0      36.0       1.0       2.0
+    DFW         3782.4     4.0     1.0   1.0         2.0      24.0       1.0       3.0
+    ATL         2668.2     3.0     4.0   5.0         4.0      50.0       3.0       5.0
+    LGA         2557.5    14.0    24.0  26.0         5.0       1.0       3.0       8.0
+    DCA         2377.2    13.0     7.0  15.0         6.0       4.0       3.0      11.0
+    DEN         2298.9     2.0     2.0   2.0         3.0      55.0       5.0       9.0
+    LAS         2290.3     8.0     9.0  13.0         7.0      14.0       3.0      11.0
+    BOS         2155.6    12.0    22.0  18.0        11.0       5.0       5.0      11.0
+    MCO         2120.3    10.0    16.0  14.0         9.0       7.0       5.0      11.0
+    PHX         2033.9     5.0     6.0  11.0         8.0      43.0       5.0      12.0
+Furthest above what volume predicts: LGA, BUR, DAL, DCA, BOS
+
+=== shutdown_other_days_matched: 74 days, 5,807 rotation edges, 5,947 route edges operated, 4,722 regular (topology) ===
+Spearman with departures/day: delay_out_per_day 0.94, upstream_pagerank 0.93, route_out_degree 0.95, route_betweenness 0.80; log-log slope of rotation delay on volume = 1.10
+Stability, 100 week-block bootstraps over 13 weeks (mean |rank change| / max / top-10 Jaccard): delay_out_per_day 1.58 / 12 / 0.86; upstream_pagerank 1.61 / 14 / 0.83
+Top 10 by rotation-linked delay (out-strength); other columns are ranks among the 61:
+airport  rot_delay/day  volume  outdeg  betw  upstreamPR  adjusted  boot_p05  boot_p95
+    DFW         2778.9     2.0     1.0   1.0         1.0      12.0       1.0       2.0
+    DEN         2388.9     3.0     2.0   2.0         2.0      25.0       1.0       3.0
+    LAS         1900.2     6.0    10.0  16.0         3.0       7.0       3.0       4.0
+    CLT         1687.0     5.0     5.0   9.0         4.0      22.0       3.0       6.0
+    ATL         1510.6     1.0     3.0   4.0         6.0      58.0       4.0       6.0
+    ORD         1419.2     4.0     4.0   3.0         5.0      49.0       5.0       8.0
+    PHX         1374.9     8.0     7.0  11.0         7.0      28.0       6.0      10.0
+    SAN         1234.6    25.0    32.0  34.0         9.0       1.0       5.0      13.0
+    MCO         1200.3    11.0    16.0  13.0         8.0      15.0       7.0      11.0
+    BOS         1185.7    12.0    26.0  22.0        10.0      14.0       7.0      11.0
+Furthest above what volume predicts: SAN, BUR, OAK, DAL, FLL
+
+--- crowdstrike_it_outage vs crowdstrike_it_outage_matched (10 matched days): largest ratios of rotation-linked delay (airports above the median) ---
+         delay_out_per_day_ratio  delay_out_per_turnaround_ratio  departures_per_day_ratio
+airport                                                                                   
+EWR                         4.29                            5.24                      0.88
+CLT                         4.08                            3.99                      1.05
+SLC                         3.89                            4.89                      0.84
+DTW                         3.37                            4.29                      0.86
+ATL                         3.24                            4.82                      0.72
+Descriptive only; matched windows (non-event days, weather included) remove season, not year trends.
+
+--- newark_atc_outage vs newark_atc_outage_matched (68 matched days): largest ratios of rotation-linked delay (airports above the median) ---
+         delay_out_per_day_ratio  delay_out_per_turnaround_ratio  departures_per_day_ratio
+airport                                                                                   
+DCA                         1.39                            1.39                      1.00
+SEA                         1.36                            1.33                      1.04
+DTW                         1.33                            1.38                      0.96
+PHL                         1.32                            1.26                      1.10
+EWR                         1.23                            1.78                      0.74
+Descriptive only; matched windows (non-event days, weather included) remove season, not year trends.
+
+--- shutdown_flight_cuts vs shutdown_flight_cuts_matched (22 matched days): largest ratios of rotation-linked delay (airports above the median) ---
+         delay_out_per_day_ratio  delay_out_per_turnaround_ratio  departures_per_day_ratio
+airport                                                                                   
+LGA                         8.66                           11.31                      0.78
+DTW                         4.42                            5.14                      0.88
+BNA                         4.35                            4.02                      1.06
+JFK                         4.03                            5.50                      0.78
+ORD                         3.96                            3.20                      1.25
+Descriptive only; matched windows (non-event days, weather included) remove season, not year trends.
+
+--- shutdown_other_days vs shutdown_other_days_matched (74 matched days): largest ratios of rotation-linked delay (airports above the median) ---
+         delay_out_per_day_ratio  delay_out_per_turnaround_ratio  departures_per_day_ratio
+airport                                                                                   
+LGA                         3.52                            4.12                      0.84
+DCA                         2.84                            2.83                      1.01
+ORD                         2.83                            2.11                      1.30
+EWR                         2.60                            2.87                      0.92
+BNA                         2.41                            2.18                      1.10
+Descriptive only; matched windows (non-event days, weather included) remove season, not year trends.
+
+Done in 78s.

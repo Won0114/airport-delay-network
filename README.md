@@ -1,4 +1,45 @@
-# ELEC 573 — Airport Delay Data Pipeline
+# ELEC 573 — Who Spreads the Delay? Airport Delay Networks, 2023–2025
+
+Wonhyeok Choi, Yiyu Liu, Honghao Zhang (Rice University, ELEC 573 Network Science and Analytics).
+
+This repository holds the data pipeline and the analysis code for the final report.
+It compares three notions of airport importance on 61 U.S. airports: traffic and
+route topology, delay carried along aircraft rotations, and out-degree in a
+conditional hourly Granger network.
+
+## Reproducing the final report
+
+1. Build the hourly panel `airport_hourly.parquet` with `download_bts.py` and
+   `prepare_data.py` (Sections below). It has 1,607,472 airport-hours.
+2. Keep the four BTS monthly zips used for the UTC-window physical networks
+   (`bts_2025_03.zip`, `bts_2025_04.zip`, `bts_2025_05.zip`, `bts_2025_11.zip`) in one folder.
+3. Run, from the repository root:
+
+```bash
+pip install -r requirements.txt
+bash analysis/run_all.sh path/to/airport_hourly.parquet path/to/raw_dir
+```
+
+| Script | Report content |
+|---|---|
+| `analysis/granger.py` | Conditional Granger networks (Eq. 2–3), lags 1–3, alternative delay series, stricter usable-hour rule, usable hours per airport (Table 6) |
+| `analysis/stability.py` | Repeated-window stability, Jan–Sep 2025 (Figure 3, LGA/MEM reference distributions) |
+| `analysis/physical_utc.py` | Route and rotation networks rebuilt on the same UTC windows, full and 61-airport induced graphs |
+| `analysis/compare.py` | Rank correlations, volume adjustment, top airports, edge overlap with a degree-preserving null (Tables 2–4, Figure 1) |
+| `analysis/robustness.py` | Lag, delay-measure and coverage robustness; FAA-list split (Section 5.4, Table 7) |
+| `analysis/event_ratios.py` | Smoothed event-to-control ratios of rotation delay (Table 5) |
+| `analysis/figures.py` | Figures 1–3 |
+| `analysis/part3/` | Team Part 3 integration scripts (comparison against the Part 1 period networks) |
+
+`inputs/` holds the airport list, time zones, and the Part 1 physical-network
+tables built from the full 36-month flight records (next-leg delay curve and
+event-versus-control tables). The placebo max-p values and cascade multipliers
+in Section 5.3 come from that Part 1 analysis. `results/` and `figures/` hold the
+outputs used in the report.
+
+---
+
+# Data pipeline
 
 **Wonhyeok Choi's data preparation branch:** `wonhyeok/data-pipeline`
 
