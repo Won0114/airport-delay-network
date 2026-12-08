@@ -12,3 +12,4 @@ python "$A/compare.py"      "$OUT/granger" "$OUT/physical" "$H" "$OUT/compare"
 python "$A/robustness.py"   "$OUT/granger" "$OUT/stability" "$OUT/compare" inputs/airports.csv "$OUT/robust"
 python "$A/event_ratios.py" inputs/part1 "$OUT/events"
 python "$A/figures.py"      "$OUT/compare" "$OUT/stability" inputs/part1 figures
+python "$A/tables.py"       "$OUT" report

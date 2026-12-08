@@ -29,12 +29,14 @@ bash analysis/run_all.sh path/to/airport_hourly.parquet path/to/raw_dir
 | `analysis/robustness.py` | Lag, delay-measure and coverage robustness; FAA-list split (Section 5.4, Table 7) |
 | `analysis/event_ratios.py` | Smoothed event-to-control ratios of rotation delay (Table 5) |
 | `analysis/figures.py` | Figures 1–3 |
+| `analysis/tables.py` | Appendix Tables 6–7 (LaTeX) |
+| `report/` | LaTeX source of the final report (NeurIPS 2026 template) |
 | `analysis/part3/` | Team Part 3 integration scripts (comparison against the Part 1 period networks) |
 
 `inputs/` holds the airport list, time zones, and the Part 1 physical-network
 tables built from the full 36-month flight records (next-leg delay curve and
 event-versus-control tables). The placebo max-p values and cascade multipliers
-in Section 5.3 come from that Part 1 analysis. `results/` and `figures/` hold the
+in Section 5.3 were computed from the full 36-month flight tables, which are too large for this repository; `analysis/event_ratios.py` reproduces the smoothed ratios themselves. `results/` and `figures/` hold the
 outputs used in the report.
 
 ---
