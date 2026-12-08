@@ -11,8 +11,11 @@ conditional hourly Granger network.
 
 1. Build the hourly panel `airport_hourly.parquet` with `download_bts.py` and
    `prepare_data.py` (Sections below). It has 1,607,472 airport-hours.
-2. Keep the four BTS monthly zips used for the UTC-window physical networks
-   (`bts_2025_03.zip`, `bts_2025_04.zip`, `bts_2025_05.zip`, `bts_2025_11.zip`) in one folder.
+2. For the independent physical cross-check (`physical_utc.py`), keep the BTS monthly
+   zips `bts_2025_02.zip`, `bts_2025_03.zip`, `bts_2025_04.zip`, `bts_2025_05.zip` and
+   `bts_2025_11.zip` in one folder. February is needed for the inbound legs of early
+   March 1 rotations; without it the March rebuild misses those links. The report
+   itself uses the Part 1 aligned-window outputs in `inputs/part1/aligned/`.
 3. Run, from the repository root:
 
 ```bash

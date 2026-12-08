@@ -3,7 +3,8 @@
 Usage:
     python physical_utc.py <raw_dir> <airport_timezones.csv> <airports.csv> <out_dir>
 
-<raw_dir> holds the BTS monthly zips bts_2025_03/04/05/11.zip. Flights are
+<raw_dir> holds the BTS monthly zips bts_2025_02/03/04/05/11.zip (February supplies
+inbound legs for rotations early on March 1). Flights are
 assigned to a window by the scheduled UTC departure hour of the outbound leg.
 
 Route network: w_ab = completed flights a->b per day. A route is regular if it
