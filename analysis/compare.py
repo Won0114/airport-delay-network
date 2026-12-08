@@ -81,8 +81,10 @@ def main(gdir, pdir, parquet, out):
         od_adj = pd.Series(resid(od.to_numpy(float), lv.to_numpy()), index=aps)
         res = {"window": name, "sig_edges": int(e.significant.sum()), "tests": int(e.success.sum()),
                "rho_volume": rho(od, vol), "rho_usable_hours": rho(od, uh)}
+        pw = name if (pdir / f"physical_scores_{name}_induced.csv").exists() else "faa_cuts"
+        res["physical_window"] = pw
         for scope in ("full", "induced"):
-            p = pd.read_csv(pdir / f"physical_scores_{name}_{scope}.csv", index_col=0).reindex(aps)
+            p = pd.read_csv(pdir / f"physical_scores_{pw}_{scope}.csv", index_col=0).reindex(aps)
             res[f"rho_rotation_{scope}"] = rho(od, p["rotation_delay"])
             res[f"rho_upstream_pr_{scope}"] = rho(od, p["upstream_pagerank"])
             res[f"rho_routedeg_{scope}"] = rho(od, p["route_out_degree"])

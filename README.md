@@ -24,7 +24,8 @@ bash analysis/run_all.sh path/to/airport_hourly.parquet path/to/raw_dir
 |---|---|
 | `analysis/granger.py` | Conditional Granger networks (Eq. 2–3), lags 1–3, alternative delay series, stricter usable-hour rule, usable hours per airport (Table 6) |
 | `analysis/stability.py` | Repeated-window stability, Jan–Sep 2025 (Figure 3, LGA/MEM reference distributions) |
-| `analysis/physical_utc.py` | Route and rotation networks rebuilt on the same UTC windows, full and 61-airport induced graphs |
+| `analysis/part1_aligned.py` | Reads the Part 1 aligned-window networks (`inputs/part1/aligned/`, from Part 1's `aligned_windows.py`) used in the report |
+| `analysis/physical_utc.py` | Independent rebuild of the aligned-window networks from the BTS zips, as a cross-check (rotation ranks agree at rho >= 0.997) |
 | `analysis/compare.py` | Rank correlations, volume adjustment, top airports, edge overlap with a degree-preserving null (Tables 2–4, Figure 1) |
 | `analysis/robustness.py` | Lag, delay-measure and coverage robustness; FAA-list split (Section 5.4, Table 7) |
 | `analysis/event_ratios.py` | Smoothed event-to-control ratios of rotation delay (Table 5) |
@@ -35,8 +36,10 @@ bash analysis/run_all.sh path/to/airport_hourly.parquet path/to/raw_dir
 
 `inputs/` holds the airport list, time zones, and the Part 1 physical-network
 tables built from the full 36-month flight records (next-leg delay curve and
-event-versus-control tables). The placebo max-p values and cascade multipliers
-in Section 5.3 were computed from the full 36-month flight tables, which are too large for this repository; `analysis/event_ratios.py` reproduces the smoothed ratios themselves. `results/` and `figures/` hold the
+event-versus-control tables). The placebo max-p values, cascade multipliers and
+physical sensitivity table (Section 5.3, Appendix C) come from the Part 1 scripts
+(`event_placebo.py`, `cascade_flights.py`, `stability.py`) run on the full 36-month
+flight tables; `analysis/event_ratios.py` reproduces the smoothed ratios themselves. `results/` and `figures/` hold the
 outputs used in the report.
 
 ---

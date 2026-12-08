@@ -31,7 +31,7 @@
 \maketitle
 
 \begin{abstract}
-Busy airports are often assumed to be the ones that spread delay. We test this with 20.9 million U.S.\ flights (2023--2025) on a fixed set of 61 airports, comparing three definitions of importance: traffic and route topology, delay carried along aircraft rotations, and out-degree in a conditional hourly Granger network. We compare physical and predictive networks in a normal month (March 2025), the 2025 Newark air-traffic-control disruption, and the November 2025 FAA flight cuts, always on identical UTC windows and the same 61 airports. Aircraft rotations carry delay strongly: a 30--60 minute late arrival is followed by a 38-minute late departure on average. On the shared 61-airport graph, Granger out-degree and rotation-delay rankings have a Spearman correlation of 0.51 in March, 0.54 during the Newark disruption, and 0.20 during the FAA cuts. After adjusting both scores for traffic volume, these correlations fall to 0.26, 0.23, and 0.01. Edge overlap with aircraft links and regular routes is consistent with a degree-preserving null model. The predictive rankings are also unstable: adjacent 11-day windows agree at a median $\rho$ of 0.09, against 0.36 for mean delay and 0.998 for traffic. We therefore read short event windows, including LaGuardia's zero Granger out-edges during the FAA cuts, against each airport's usable hours and its own distribution over comparable windows.
+Busy airports are often assumed to be the ones that spread delay. We test this with 20.9 million U.S.\ flights (2023--2025) on a fixed set of 61 airports, comparing three definitions of importance: traffic and route topology, delay carried along aircraft rotations, and out-degree in a conditional hourly Granger network. We compare physical and predictive networks in a normal month (March 2025), the 2025 Newark air-traffic-control disruption, and the November 2025 FAA flight cuts, always on identical UTC windows and the same 61 airports. Aircraft rotations carry delay strongly: a 30--60 minute late arrival is followed by a 38-minute late departure on average. On the shared 61-airport graph, Granger out-degree and rotation-delay rankings have a Spearman correlation of 0.52 in March, 0.55 during the Newark disruption, and 0.18 during the FAA cuts. After adjusting both scores for traffic volume, these correlations fall to 0.31, 0.21, and 0.00. Edge overlap with aircraft links and regular routes is consistent with a degree-preserving null model. The predictive rankings are also unstable: adjacent 11-day windows agree at a median $\rho$ of 0.09, against 0.36 for mean delay and 0.998 for traffic. We therefore read short event windows, including LaGuardia's zero Granger out-edges during the FAA cuts, against each airport's usable hours and its own distribution over comparable windows.
 \end{abstract}
 
 \section{Introduction}
@@ -93,7 +93,7 @@ Our contributions are (i) a comparison of physical and predictive airport networ
 \begin{equation}
   w^{\mathrm{rot}}_{ab} = \frac{1}{D} \sum_{f:\, a \to b \to \cdot} L_f, \qquad s^{\mathrm{rot}}_a = \sum_b w^{\mathrm{rot}}_{ab},
 \end{equation}
-so the out-strength $s^{\mathrm{rot}}_a$ (\emph{rotation delay}) measures how many minutes of delay airport $a$ sends downstream per day. We also compute delay per outgoing turn, upstream PageRank (damping 0.85 on the reversed graph), and a volume-adjusted score, the residual of $\log(1+s^{\mathrm{rot}}_a)$ on $\log(\text{completed departures per day})$. For the network comparisons, route and rotation networks are rebuilt on each window in Table~\ref{tab:windows}, assigning each outbound flight by its scheduled UTC departure hour. Scores use two scopes: the full graph of all BTS airports and the graph induced on the 61 study airports, which is the Granger network's scope. The event tests below use period networks built by local flight date over all 36 months.
+so the out-strength $s^{\mathrm{rot}}_a$ (\emph{rotation delay}) measures how many minutes of delay airport $a$ sends downstream per day. We also compute delay per outgoing turn, upstream PageRank (damping 0.85 on the reversed graph), and a volume-adjusted score, the residual of $\log(1+s^{\mathrm{rot}}_a)$ on $\log(\text{completed departures per day})$. For the network comparisons, rotation networks are rebuilt on each window in Table~\ref{tab:windows}, selecting links by the scheduled UTC departure hour of the outbound leg (with two days of context on each side, so links across the window edge are complete); route networks use the local flight dates the window covers. An independent rebuild that also assigns routes by UTC hour gives rotation ranks within $\rho \ge 0.997$ and identical route out-degree. Scores use two scopes: the full graph of all BTS airports and the graph induced on the 61 study airports, which is the Granger network's scope. The event tests below use period networks built by local flight date over all 36 months; their airport ranks agree with the UTC versions at $\rho = 0.999$.
 
 \paragraph{Event tests.} For airport $a$ and event $e$ the statistic is the smoothed ratio $(E+10)/(C+10)$, where $E$ is the mean daily rotation delay sent from $a$ during the event and $C$ the same quantity on the same calendar dates in the other two years; the pseudo-count of 10 minutes per day limits the influence of small airports. Placebo events are same-length windows within $\pm 60$ days of the event date in any year that contain no event day and do not cross a year boundary. We report an empirical family-wise $p$-value from the maximum statistic over the 61 airports (max-$p$), and repeat the test per outgoing turn and with placebos that have both control years.
 
@@ -125,9 +125,9 @@ A test is successful if $n - k \ge 20$. Within each network we control the false
     \midrule
     Flights             & DEN ATL DFW ORD PHX CLT & ORD ATL DEN DFW CLT PHX & ORD ATL DEN DFW PHX LAX \\
     Route out-deg.      & DEN ATL DFW PHX ORD LAS & DEN DFW ATL ORD PHX BNA & DEN ATL DFW BNA ORD PHX \\
-    Rotation delay      & ATL DFW ORD MCO CLT PHX & ATL DFW DEN MCO ORD CLT & LGA ATL ORD MCO BOS DEN \\
+    Rotation delay      & ATL DFW ORD MCO CLT LAS & ATL DFW DEN MCO ORD CLT & LGA ATL ORD MCO BOS EWR \\
     Granger out-deg.    & TPA ATL MCO FLL BOS DCA & LGA BOS DFW DEN DAL JFK & FLL MEM MCO PHX IAH SJC \\
-    Rotation, vol.-adj. & PHL RSW TPA MSY PBI CLE & DAL CHS PHL EWR CVG HOU & LGA CMH PBI CLE JFK PHL \\
+    Rotation, vol.-adj. & TPA RSW PHL CHS MSY PBI & DAL CHS PHL EWR AUS HOU & LGA CMH PBI CLE JFK MSY \\
     Granger, vol.-adj.  & TPA MCO FLL ATL CMH JFK & LGA BOS DFW DAL JFK SAT & MEM FLL MCO PHX SJC IAH \\
     \bottomrule
   \end{tabular}
@@ -143,9 +143,9 @@ A test is successful if $n - k \ge 20$. Within each network we control the false
     \toprule
     Comparison & Sig.\ edges & $\rho$ rotation & $\rho$ upstream PR & Adj.\ $\rho$ & $\rho$ volume & Shared top-10 \\
     \midrule
-    Normal (Mar 1--28)      & 151 & 0.50 / 0.51 & 0.47 / 0.52 & 0.26 & 0.47 & 6 (10/10) \\
-    Newark (Apr 28--May 31) & 173 & 0.55 / 0.54 & 0.53 / 0.55 & 0.23 & 0.46 & 7 (15/10) \\
-    FAA cuts (Nov 7--17)    & 113 & 0.17 / 0.20 & 0.14 / 0.20 & 0.01 & 0.17 & 4 (15/10) \\
+    Normal (Mar 1--28)      & 151 & 0.51 / 0.52 & 0.47 / 0.52 & 0.31 & 0.47 & 6 (10/10) \\
+    Newark (Apr 28--May 31) & 173 & 0.55 / 0.55 & 0.54 / 0.55 & 0.21 & 0.46 & 7 (15/10) \\
+    FAA cuts (Nov 7--17)    & 113 & 0.17 / 0.18 & 0.14 / 0.20 & 0.00 & 0.17 & 3 (15/10) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -154,15 +154,15 @@ A test is successful if $n - k \ge 20$. Within each network we control the false
 
 \subsection{Which airports rank highest (RQ1)}
 
-Traffic and route topology give nearly the same ranking in every period, led by ORD, ATL, DEN, and DFW (Table~\ref{tab:top}). Rotation delay mostly follows traffic: over the 906 normal days its ranks correlate 0.96 with departures per day, and a 100-replicate calendar-week bootstrap keeps its top ten almost fixed (mean top-ten Jaccard 0.97 on normal days, 0.85 on weather days). On the three comparison windows the correlation with completed flights is 0.91--0.93. The informative question is which airports send more delay than their size predicts. Over the normal days FLL, MCO, PHL, PBI, and SJU are furthest above the volume prediction. FLL stands out because its delays are long: it sends 7.9 late-aircraft minutes per outgoing turn, the most of the 61 airports, against 5.6 at DAL (19th). Events reorder the physical ranking: during the FAA cuts, LGA has the highest rotation delay of the 61 airports on the induced graph while ranking 14th by departures, and it also leads the volume-adjusted ranking. Granger out-degree gives a different list. New York airports lead it during the Newark disruption (LGA with 14 out-edges, then BOS, DFW, DEN, DAL, and JFK), Florida airports and MEM lead during the FAA cuts, and TPA, ATL, MCO, and FLL lead in March 2025.
+Traffic and route topology give nearly the same ranking in every period, led by ORD, ATL, DEN, and DFW (Table~\ref{tab:top}). Rotation delay mostly follows traffic: over the 906 normal days its ranks correlate 0.96 with departures per day, it is insensitive to every specification choice we varied ($\rho \ge 0.95$; Appendix~\ref{app:physsens}), and a 200-replicate calendar-week bootstrap keeps its top ten almost fixed (mean top-ten Jaccard 0.97 on normal days, 0.86 on weather days). On the three comparison windows the correlation with completed flights is 0.90--0.93. The informative question is which airports send more delay than their size predicts. On normal days FLL, MCO, PHL, and PBI stay in the volume-adjusted top ten in 95\% of resamples. They stand out because their delays are long, not only frequent: FLL and DAL have almost the same share of turns with late-aircraft delay (15.9\% and 15.7\%), but a delayed turn out of FLL carries 49.7 minutes against 35.9 at DAL. Counting delayed turns instead of minutes therefore leaves only three airports in both top tens, with DAL, MDW, and BWI first, so which ten airports to prioritize depends on whether delay is counted in minutes or events. Events reorder the physical ranking: during the FAA cuts, LGA has the highest rotation delay of the 61 airports on the induced graph while ranking 14th by departures, and it also leads the volume-adjusted ranking; TPA leads the volume-adjusted ranking in March. Granger out-degree gives a different list. New York airports lead it during the Newark disruption (LGA with 14 out-edges, then BOS, DFW, DEN, DAL, and JFK), Florida airports and MEM lead during the FAA cuts, and TPA, ATL, MCO, and FLL lead in March 2025.
 
 \subsection{Agreement between physical and predictive networks (RQ2)}
 
-The lag-1 Granger networks have 151 significant edges in March (28 days, 3,600 successful tests), 173 in the 34-day Newark window (3,660 tests), and 113 during the FAA cuts (11 days, 3,595 tests). On identical UTC windows and the shared 61-airport graph, Granger out-degree and rotation delay have a Spearman correlation of 0.51 in March, 0.54 during the Newark disruption, and 0.20 during the FAA cuts (0.50, 0.55, and 0.17 against the full physical graph; Table~\ref{tab:rho}, Figure~\ref{fig:rank}). The graph scope matters little: restricting the physical graph to the 61 airports leaves rotation ranks almost unchanged ($\rho \ge 0.99$ between scopes; 0.97--0.98 for upstream PageRank and 0.96--0.97 for route out-degree).
+The lag-1 Granger networks have 151 significant edges in March (28 days, 3,600 successful tests), 173 in the 34-day Newark window (3,660 tests), and 113 during the FAA cuts (11 days, 3,595 tests). On identical UTC windows and the shared 61-airport graph, Granger out-degree and rotation delay have a Spearman correlation of 0.52 in March, 0.55 during the Newark disruption, and 0.18 during the FAA cuts (0.51, 0.55, and 0.17 against the full physical graph; Table~\ref{tab:rho}, Figure~\ref{fig:rank}). The graph scope matters little: restricting the physical graph to the 61 airports leaves rotation ranks almost unchanged ($\rho \ge 0.99$ between scopes; 0.97--0.98 for upstream PageRank and 0.96--0.97 for route out-degree).
 
-Agreement weakens after adjusting for traffic. Both rankings correlate with completed flights, and after removing log volume from both, the 61-airport correlations fall to 0.26 in March, 0.23 for Newark, and 0.01 during the FAA cuts. Granger out-degree is also higher at FAA-list airports in the normal and Newark windows (mean 2.87 vs.\ 1.77 and 3.54 vs.\ 1.59) but not during the cuts (1.85 vs.\ 1.86).
+Agreement weakens after adjusting for traffic. Both rankings correlate with completed flights, and after removing log volume from both, the 61-airport correlations fall to 0.31 in March, 0.21 for Newark, and 0.00 during the FAA cuts. Granger out-degree is also higher at FAA-list airports in the normal and Newark windows (mean 2.87 vs.\ 1.77 and 3.54 vs.\ 1.59) but not during the cuts (1.85 vs.\ 1.86).
 
-At the edge level, 58--76\% of Granger edges are also positive rotation links, and 67--76\% are regular routes (Table~\ref{tab:overlap}). Both kinds of physical link are common among tested pairs, however (55--64\% of tested pairs have each kind), and they concentrate on busy airports, which also have many Granger edges. Against random edge sets that keep every airport's Granger in- and out-degree, the observed overlap is consistent with the degree-preserving null model ($|z| \le 1.17$, all one-sided $p \ge 0.14$). Granger edges therefore do not fall on aircraft-connected pairs more often than an airport's number of predictive links would imply.
+At the edge level, 58--76\% of Granger edges are also positive rotation links, and 68--76\% are regular routes (Table~\ref{tab:overlap}). Both kinds of physical link are common among tested pairs, however (55--64\% of tested pairs have each kind), and they concentrate on busy airports, which also have many Granger edges. Against random edge sets that keep every airport's Granger in- and out-degree, the observed overlap is consistent with the degree-preserving null model ($|z| \le 1.16$, all one-sided $p \ge 0.14$). Granger edges therefore do not fall on aircraft-connected pairs more often than an airport's number of predictive links would imply.
 
 \begin{figure}[t]
   \centering
@@ -182,9 +182,9 @@ At the edge level, 58--76\% of Granger edges are also positive rotation links, a
     \cmidrule(lr){2-4}\cmidrule(lr){5-7}
     Comparison & Observed & Null mean (sd) & $z$ & Observed & Null mean (sd) & $z$ \\
     \midrule
-    Normal (Mar 1--28)      & 107/151 & 101.7 (4.5) & 1.17 & 110/151 & 107.1 (4.3) & 0.68 \\
-    Newark (Apr 28--May 31) & 131/173 & 130.6 (4.5) & 0.09 & 132/173 & 133.1 (4.3) & $-0.25$ \\
-    FAA cuts (Nov 7--17)    & 66/113  & 64.8 (4.1)  & 0.29 & 76/113  & 75.4 (3.8)  & 0.16 \\
+    Normal (Mar 1--28)      & 107/151 & 101.8 (4.5) & 1.16 & 110/151 & 107.1 (4.3) & 0.68 \\
+    Newark (Apr 28--May 31) & 131/173 & 130.7 (4.5) & 0.06 & 132/173 & 133.1 (4.3) & $-0.25$ \\
+    FAA cuts (Nov 7--17)    & 66/113  & 64.7 (4.1)  & 0.31 & 77/113  & 75.4 (3.8)  & 0.41 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -232,15 +232,15 @@ At the edge level, 58--76\% of Granger edges are also positive rotation links, a
   \label{fig:stability}
 \end{figure}
 
-\paragraph{Lag, delay measure, and coverage rule.} Lag-2 and lag-3 rankings correlate with lag 1 at 0.75 and 0.66 in March, 0.74 and 0.56 for Newark, and 0.66 and 0.48 during the FAA cuts. Their agreement with rotation delay is similar across lags (0.51, 0.48, 0.40 in March; 0.54, 0.35, 0.35 for Newark; 0.20, 0.18, 0.25 for the FAA cuts). The delay measure matters more (Table~\ref{tab:robust}). For Newark, rankings from median delay, share delayed 15 minutes or more, cancellation rate, and the stricter five-flight rule correlate 0.44--0.81 with the mean-delay ranking, and their agreement with rotation delay stays between 0.44 and 0.65. For the FAA cuts the same correlations are only 0.06--0.49, and the 15-minute measure yields 13 significant edges where mean delay yields 113.
+\paragraph{Lag, delay measure, and coverage rule.} Lag-2 and lag-3 rankings correlate with lag 1 at 0.75 and 0.66 in March, 0.74 and 0.56 for Newark, and 0.66 and 0.48 during the FAA cuts. Their agreement with rotation delay is similar across lags (0.52, 0.49, 0.41 in March; 0.55, 0.35, 0.35 for Newark; 0.18, 0.19, 0.26 for the FAA cuts). The delay measure matters more (Table~\ref{tab:robust}). For Newark, rankings from median delay, share delayed 15 minutes or more, cancellation rate, and the stricter five-flight rule correlate 0.44--0.81 with the mean-delay ranking, and their agreement with rotation delay stays between 0.44 and 0.65. For the FAA cuts the same correlations are only 0.06--0.49, and the 15-minute measure yields 13 significant edges where mean delay yields 113.
 
-\paragraph{Reading LGA and MEM during the FAA cuts.} Following the progress-report review, we report usable hours next to out-degree for every airport (Table~\ref{tab:coverage}). LGA had the highest rotation delay but no significant Granger out-edge in 59 successful tests. Its coverage was not unusually low: it had 173 usable hours out of 264, against a median of 175, and its outgoing tests used a median of 150 regression rows against 145 for the median airport. Row counts still vary by pair, because each test also needs the target's and the network mean's hours, so coverage can reduce power for individual pairs. A zero is rare but not unprecedented for LGA: it occurred in 1 of 24 non-overlapping 11-day windows of January--September 2025 (median 2.5, maximum 11) and in 5 of 27 ten-day windows. LGA also has no out-edge with the five-flight rule or the 15-minute measure, but it has 6 in the cancellation-rate network. MEM shows the opposite pattern. Its 7 out-edges came with only 124 usable hours (59th of 61), exceed its maximum of 5 in the 11-day reference windows, and fall to zero under the five-flight rule, so we treat them as fragile. Dropping November 17, when the order was lifted, gives a 10-day network with 78 edges in which LGA still has no out-edge (157 usable hours, median 158), MEM has 5, and the correlation with rotation delay on the same 10 days is 0.23. Across airports, out-degree is only weakly related to usable hours in the FAA window ($\rho = 0.19$, versus 0.47 in March).
+\paragraph{Reading LGA and MEM during the FAA cuts.} Following the progress-report review, we report usable hours next to out-degree for every airport (Table~\ref{tab:coverage}). LGA had the highest rotation delay but no significant Granger out-edge in 59 successful tests. Its coverage was not unusually low: it had 173 usable hours out of 264, against a median of 175, and its outgoing tests used a median of 150 regression rows against 145 for the median airport. Row counts still vary by pair, because each test also needs the target's and the network mean's hours, so coverage can reduce power for individual pairs. A zero is rare but not unprecedented for LGA: it occurred in 1 of 24 non-overlapping 11-day windows of January--September 2025 (median 2.5, maximum 11) and in 5 of 27 ten-day windows. LGA also has no out-edge with the five-flight rule or the 15-minute measure, but it has 6 in the cancellation-rate network. MEM shows the opposite pattern. Its 7 out-edges came with only 124 usable hours (59th of 61), exceed its maximum of 5 in the 11-day reference windows, and fall to zero under the five-flight rule, so we treat them as fragile. Dropping November 17, when the order was lifted, gives a 10-day network with 78 edges in which LGA still has no out-edge (157 usable hours, median 158), MEM has 5, and its correlation with the 11-day rotation delay is 0.22. Across airports, out-degree is only weakly related to usable hours in the FAA window ($\rho = 0.19$, versus 0.47 in March).
 
 \section{Discussion}
 
 \paragraph{Why the definitions may diverge during the FAA cuts.} The two parts of the analysis see LGA differently. During the FAA cuts, LGA had the largest smoothed ratio of daily rotation delay to its matched baseline (8.5; max-$p = 0.018$), and its cascade multiplier rose from 0.22 to 0.72. Predictively, it had no significant Granger out-edge for mean delay but 6 for the cancellation rate, and the correlation of Granger out-degree with traffic volume fell to 0.17, against 0.47 in March. We did not test a mechanism. One possibility is that a common shock during the cuts reduced the additional predictive value of any one airport's delay history after conditioning on the network mean, while the rotation network still records the delay carried by individual aircraft. Testing this would require comparing models with and without the network-mean term across event and control windows.
 
-\paragraph{Which ranking to use for what.} For questions about where late aircraft come from, such as recovery planning, rotation delay gives stable rankings, but they mostly reproduce traffic. The informative part is the component above size. Granger out-degree describes lead--lag structure and should be reported with its distribution over comparable windows, its usable hours, and more than one delay measure.
+\paragraph{Which ranking to use for what.} For questions about where late aircraft come from, such as recovery planning, rotation delay gives stable rankings, but they mostly reproduce traffic. The informative part is the component above size, and which airports it singles out depends on whether delay is counted in minutes or in events. Granger out-degree describes lead--lag structure and should be reported with its distribution over comparable windows, its usable hours, and more than one delay measure.
 
 \paragraph{What we learned.} First, matching UTC windows and graph scope was necessary for a fair comparison, but the disagreement comes from what the two networks measure, not from misalignment. Second, raw edge overlap (up to 76\%) is consistent with a degree-preserving null model. Third, the most informative check for a single airport was its own reference distribution, its coverage, and alternative delay series, which showed LGA's zero to be rare for LGA and to depend on the hourly series, and showed MEM's high out-degree to be fragile.
 
@@ -250,7 +250,7 @@ At the edge level, 58--76\% of Granger edges are also positive rotation links, a
 
 \section{Conclusions and future work}
 
-Traffic, aircraft rotations, and predictive dependence give three different answers to which airports spread delay. Rotation delay largely follows traffic, is stable, and shows the clearest event signal at LGA during the FAA cuts. On the shared 61-airport graph and identical UTC windows, Granger and rotation-delay rankings correlate at 0.51 in March, 0.54 during the Newark disruption, and 0.20 during the cuts, falling to 0.26, 0.23, and 0.01 after adjusting for traffic volume. Edge overlap is consistent with a degree-preserving null model, and adjacent 11-day Granger rankings agree at a median of 0.09. Short event windows should be read against each airport's own distribution, usable hours, and several delay measures. Future work: pool windows with a time-varying VAR, test the network-mean mechanism above, and run the GNN forecasting comparison planned in the proposal. Code: \url{https://github.com/Won0114/airport-delay-network}.
+Traffic, aircraft rotations, and predictive dependence give three different answers to which airports spread delay. Rotation delay largely follows traffic, is stable, and shows the clearest event signal at LGA during the FAA cuts. On the shared 61-airport graph and identical UTC windows, Granger and rotation-delay rankings correlate at 0.52 in March, 0.55 during the Newark disruption, and 0.18 during the cuts, falling to 0.31, 0.21, and 0.00 after adjusting for traffic volume. Edge overlap is consistent with a degree-preserving null model, and adjacent 11-day Granger rankings agree at a median of 0.09. Short event windows should be read against each airport's own distribution, usable hours, and several delay measures. Future work: pool windows with a time-varying VAR, test the network-mean mechanism above, and run the GNN forecasting comparison planned in the proposal. Code: \url{https://github.com/Won0114/airport-delay-network}.
 
 \begin{thebibliography}{99}
 \small
@@ -299,6 +299,32 @@ Traffic, aircraft rotations, and predictive dependence give three different answ
   \centering
   \small
   \input{robustness_rows.tex}
+\end{table}
+
+\section{Sensitivity of the physical rankings}
+\label{app:physsens}
+
+\begin{table}[H]
+  \caption{Sensitivity of physical airport rankings on the 906 normal days (Part 1). Each cell is Spearman $\rho$ / top-10 Jaccard against the baseline; bootstrap rows give the mean top-10 Jaccard over 200 calendar-week resamples. Varying the regular-route share (0.3 / 0.7) leaves rotation scores unchanged and keeps route out-degree and betweenness at $\ge 0.95$ / 1.00.}
+  \label{tab:sens}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Variant & Rotation delay & Upstream PageRank & Volume-adjusted \\
+    \midrule
+    Turnaround $\le$ 180 min & 1.00 / 1.00 & 1.00 / 1.00 & 1.00 / 1.00 \\
+    Turnaround $\le$ 720 min & 1.00 / 1.00 & 1.00 / 1.00 & 0.99 / 0.82 \\
+    Keep swaps               & 1.00 / 1.00 & 1.00 / 1.00 & 0.96 / 0.82 \\
+    Count weights            & 0.99 / 1.00 & 0.98 / 0.82 & 0.85 / 0.18 \\
+    Cap 300 min              & 1.00 / 1.00 & 1.00 / 1.00 & 1.00 / 0.82 \\
+    Damping 0.70             & 1.00 / 1.00 & 0.99 / 0.82 & 1.00 / 1.00 \\
+    Damping 0.95             & 1.00 / 1.00 & 0.98 / 1.00 & 1.00 / 1.00 \\
+    Huber regression         & 1.00 / 1.00 & 1.00 / 1.00 & 1.00 / 0.82 \\
+    Week bootstrap, normal   & 0.97 & 0.97 & 0.70 \\
+    Week bootstrap, weather  & 0.86 & 0.87 & 0.74 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 \end{document}
