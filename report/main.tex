@@ -162,7 +162,7 @@ The lag-1 Granger networks have 151 significant edges in March (28 days, 3,600 s
 
 Agreement weakens after adjusting for traffic. Both rankings correlate with completed flights, and after removing log volume from both, the 61-airport correlations fall to 0.31 in March, 0.21 for Newark, and 0.00 during the FAA cuts. Granger out-degree is also higher at FAA-list airports in the normal and Newark windows (mean 2.87 vs.\ 1.77 and 3.54 vs.\ 1.59) but not during the cuts (1.85 vs.\ 1.86).
 
-At the edge level, 58--76\% of Granger edges are also positive rotation links, and 68--76\% are regular routes (Table~\ref{tab:overlap}). Both kinds of physical link are common among tested pairs, however (55--64\% of tested pairs have each kind), and they concentrate on busy airports, which also have many Granger edges. Against random edge sets that keep every airport's Granger in- and out-degree, the observed overlap is consistent with the degree-preserving null model ($|z| \le 1.16$; all empirical one-sided $p \ge 0.14$ from the 500 null samples). Granger edges therefore do not fall on aircraft-connected pairs more often than an airport's number of predictive links would imply.
+At the edge level, 58--76\% of Granger edges are also positive rotation links, and 68--76\% are regular routes (Table~\ref{tab:overlap}). Both kinds of physical link are common among tested pairs, however (55--64\% of tested pairs have each kind), and they concentrate on busy airports, which also have many Granger edges. Against random edge sets that keep every airport's Granger in- and out-degree, the observed overlap is consistent with the degree-preserving null model ($|z| \le 1.16$; all empirical one-sided $p$-values $\ge 0.14$ from the 500 null samples). Granger edges therefore do not fall on aircraft-connected pairs more often than an airport's number of predictive links would imply.
 
 \begin{figure}[t]
   \centering
@@ -198,7 +198,7 @@ At the edge level, 58--76\% of Granger edges are also positive rotation links, a
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figs/fig2.pdf}
-  \caption{Physical delay transmission. (a) Mean departure delay of an aircraft's next leg by the delay of its inbound leg, using 15.4 million usable rotation links in 2023--2025. (b) The eight largest smoothed ratios of rotation delay during the FAA cuts against the same dates in 2023--2024, with family-wise placebo max-$p$; dark bars pass at 0.05.}
+  \caption{Physical delay transmission. (a) Mean departure delay of an aircraft's next leg by the delay of its inbound leg, using 15.4 million usable rotation links in 2023--2025; next-leg departure delays are capped at $-60$ and 600 minutes before averaging. (b) The eight largest smoothed ratios of rotation delay during the FAA cuts against the same dates in 2023--2024, with family-wise placebo max-$p$; dark bars pass at 0.05.}
   \label{fig:physical}
 \end{figure}
 
@@ -242,7 +242,7 @@ At the edge level, 58--76\% of Granger edges are also positive rotation links, a
 
 \paragraph{Which ranking to use for what.} For questions about where late aircraft come from, such as recovery planning, rotation delay gives stable rankings, but they mostly reproduce traffic. The informative part is the component above size, and which airports it singles out depends on whether delay is counted in minutes or in events. Granger out-degree describes lead--lag structure and should be reported with its distribution over comparable windows, its usable hours, and more than one delay measure.
 
-\paragraph{What we learned.} First, matching windows and graph scope was necessary for a fair comparison, and the disagreement persists after alignment, so it is not an artefact of misalignment; it is consistent with the two networks measuring different things, although the instability of short-window Granger rankings also contributes. Second, raw edge overlap (up to 76\%) is consistent with a degree-preserving null model. Third, the most informative check for a single airport was its own reference distribution, its coverage, and alternative delay series, which showed LGA's zero to be rare for LGA and to depend on the hourly series, and showed MEM's high out-degree to be fragile.
+\paragraph{What we learned.} First, matching windows and graph scope was necessary for a fair comparison, and the rankings still diverged after matching the UTC windows and airport set. Second, raw edge overlap (up to 76\%) is consistent with a degree-preserving null model. Third, the most informative check for a single airport was its own reference distribution, its coverage, and alternative delay series, which showed LGA's zero to be rare for LGA and to depend on the hourly series, and showed MEM's high out-degree to be fragile.
 
 \section{Limitations}
 
